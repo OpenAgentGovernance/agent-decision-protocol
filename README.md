@@ -20,11 +20,10 @@
   <a href="#regulatory-compatibility"><img src="https://img.shields.io/badge/Singapore%20MGF-compatible-green.svg" alt="Singapore MGF"></a>
 </p>
 
-<!-- Replace OWNER/REPO below with your actual GitHub org/repo after creating the repository -->
 <p align="center">
-  <a href="../../stargazers"><img src="https://img.shields.io/github/stars/OWNER/agent-decision-protocol?style=social" alt="Stars"></a>
-  <a href="../../network/members"><img src="https://img.shields.io/github/forks/OWNER/agent-decision-protocol?style=social" alt="Forks"></a>
-  <a href="../../actions/workflows/validate-schemas.yml"><img src="https://img.shields.io/github/actions/workflow/status/OWNER/agent-decision-protocol/validate-schemas.yml?label=CI" alt="CI"></a>
+  <a href="../../stargazers"><img src="https://img.shields.io/github/stars/OpenAgentGovernance/agent-decision-protocol?style=social" alt="Stars"></a>
+  <a href="../../network/members"><img src="https://img.shields.io/github/forks/OpenAgentGovernance/agent-decision-protocol?style=social" alt="Forks"></a>
+  <a href="../../actions/workflows/validate-schemas.yml"><img src="https://img.shields.io/github/actions/workflow/status/OpenAgentGovernance/agent-decision-protocol/validate-schemas.yml?label=CI" alt="CI"></a>
 </p>
 
 <p align="center">
@@ -397,7 +396,7 @@ GitHub provides a "Cite this repository" button in the sidebar (powered by [`CIT
   title   = {Agent Decision Protocol: An Open Governance Framework for Autonomous AI Agents},
   author  = {Bromberger, Florian},
   year    = {2026},
-  url     = {https://github.com/gouvernance-ai/agent-decision-protocol},
+  url     = {https://github.com/OpenAgentGovernance/agent-decision-protocol},
   note    = {Version 0.1.0}
 }
 ```

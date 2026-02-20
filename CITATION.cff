@@ -5,8 +5,8 @@ type: dataset
 authors:
   - given-names: Florian
     family-names: Bromberger
-url: "https://github.com/gouvernance-ai/agent-decision-protocol"
-repository-code: "https://github.com/gouvernance-ai/agent-decision-protocol"
+url: "https://github.com/OpenAgentGovernance/agent-decision-protocol"
+repository-code: "https://github.com/OpenAgentGovernance/agent-decision-protocol"
 license: Apache-2.0
 version: "0.1.0"
 date-released: "2026-02-20"
