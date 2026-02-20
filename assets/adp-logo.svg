@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a56db;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#7c3aed;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="innerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:0.15" />
+      <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:0.15" />
+    </linearGradient>
+  </defs>
+
+  <!-- Shield shape -->
+  <path d="M100 10 L180 50 L180 110 Q180 160 100 190 Q20 160 20 110 L20 50 Z"
+        fill="url(#shieldGrad)" stroke="none"/>
+
+  <!-- Inner shield highlight -->
+  <path d="M100 25 L168 58 L168 108 Q168 150 100 176 Q32 150 32 108 L32 58 Z"
+        fill="url(#innerGrad)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+
+  <!-- Network nodes - representing agents -->
+  <circle cx="100" cy="70" r="12" fill="white" opacity="0.95"/>
+  <circle cx="65" cy="110" r="9" fill="white" opacity="0.85"/>
+  <circle cx="135" cy="110" r="9" fill="white" opacity="0.85"/>
+  <circle cx="80" cy="148" r="7" fill="white" opacity="0.75"/>
+  <circle cx="120" cy="148" r="7" fill="white" opacity="0.75"/>
+
+  <!-- Connection lines - representing governance -->
+  <line x1="100" y1="70" x2="65" y2="110" stroke="white" stroke-width="2" opacity="0.5"/>
+  <line x1="100" y1="70" x2="135" y2="110" stroke="white" stroke-width="2" opacity="0.5"/>
+  <line x1="65" y1="110" x2="80" y2="148" stroke="white" stroke-width="1.5" opacity="0.4"/>
+  <line x1="135" y1="110" x2="120" y2="148" stroke="white" stroke-width="1.5" opacity="0.4"/>
+  <line x1="65" y1="110" x2="135" y2="110" stroke="white" stroke-width="1.5" opacity="0.3"/>
+  <line x1="80" y1="148" x2="120" y2="148" stroke="white" stroke-width="1" opacity="0.3"/>
+
+  <!-- Checkmark in center node -->
+  <polyline points="93,70 98,76 108,64" fill="none" stroke="#1a56db" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
