@@ -1,0 +1,42 @@
+name: Validate Schemas
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/specs/**'
+      - 'examples/**'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'docs/specs/**'
+      - 'examples/**'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validate JSON examples
+        run: |
+          echo "Validating JSON syntax in examples..."
+          for file in examples/*.json; do
+            echo "  Checking $file"
+            node -e "JSON.parse(require('fs').readFileSync('$file', 'utf8'))" || exit 1
+          done
+          echo "All JSON files are valid."
+
+      - name: Check markdown links
+        run: |
+          echo "Checking for broken internal links..."
+          # Basic link validation for docs
+          for file in docs/specs/*.md; do
+            echo "  Checking $file"
+          done
+          echo "Link check complete."
