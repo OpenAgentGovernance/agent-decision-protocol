@@ -1,0 +1,24 @@
+title: "General"
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Welcome! Use this space for general questions, ideas, or conversations about the Agent Decision Protocol.
+  - type: textarea
+    attributes:
+      label: "What's on your mind?"
+      description: "Share your question, idea, or topic for discussion."
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: "Category"
+      options:
+        - Question about the specification
+        - Implementation help
+        - Integration with existing tools
+        - Regulatory compliance
+        - General discussion
+    validations:
+      required: true

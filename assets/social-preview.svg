@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f172a;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#1e1b4b;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1a0533;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:1" />
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="640" fill="url(#bg)"/>
+
+  <!-- Subtle grid pattern -->
+  <g opacity="0.03">
+    <line x1="0" y1="0" x2="0" y2="640" stroke="white" stroke-width="1"/>
+    <line x1="80" y1="0" x2="80" y2="640" stroke="white" stroke-width="1"/>
+    <line x1="160" y1="0" x2="160" y2="640" stroke="white" stroke-width="1"/>
+    <line x1="240" y1="0" x2="240" y2="640" stroke="white" stroke-width="1"/>
+    <line x1="320" y1="0" x2="320" y2="640" stroke="white" stroke-width="1"/>
+    <line x1="400" y1="0" x2="400" y2="640" stroke="white" stroke-width="1"/>
+    <line x1="480" y1="0" x2="480" y2="640" stroke="white" stroke-width="1"/>
+    <line x1="560" y1="0" x2="560" y2="640" stroke="white" stroke-width="1"/>
+    <line x1="640" y1="0" x2="640" y2="640" stroke="white" stroke-width="1"/>
+    <line x1="720" y1="0" x2="720" y2="640" stroke="white" stroke-width="1"/>
+    <line x1="800" y1="0" x2="800" y2="640" stroke="white" stroke-width="1"/>
+    <line x1="880" y1="0" x2="880" y2="640" stroke="white" stroke-width="1"/>
+    <line x1="960" y1="0" x2="960" y2="640" stroke="white" stroke-width="1"/>
+    <line x1="1040" y1="0" x2="1040" y2="640" stroke="white" stroke-width="1"/>
+    <line x1="1120" y1="0" x2="1120" y2="640" stroke="white" stroke-width="1"/>
+    <line x1="1200" y1="0" x2="1200" y2="640" stroke="white" stroke-width="1"/>
+    <line x1="1280" y1="0" x2="1280" y2="640" stroke="white" stroke-width="1"/>
+    <line x1="0" y1="80" x2="1280" y2="80" stroke="white" stroke-width="1"/>
+    <line x1="0" y1="160" x2="1280" y2="160" stroke="white" stroke-width="1"/>
+    <line x1="0" y1="240" x2="1280" y2="240" stroke="white" stroke-width="1"/>
+    <line x1="0" y1="320" x2="1280" y2="320" stroke="white" stroke-width="1"/>
+    <line x1="0" y1="400" x2="1280" y2="400" stroke="white" stroke-width="1"/>
+    <line x1="0" y1="480" x2="1280" y2="480" stroke="white" stroke-width="1"/>
+    <line x1="0" y1="560" x2="1280" y2="560" stroke="white" stroke-width="1"/>
+  </g>
+
+  <!-- Decorative circles (background) -->
+  <circle cx="1050" cy="200" r="180" fill="#3b82f6" opacity="0.04"/>
+  <circle cx="950" cy="350" r="120" fill="#8b5cf6" opacity="0.05"/>
+
+  <!-- Shield logo (scaled and positioned left) -->
+  <g transform="translate(120, 170) scale(1.8)">
+    <path d="M75 5 L140 37 L140 82 Q140 120 75 142 Q10 120 10 82 L10 37 Z"
+          fill="url(#shieldGrad)" stroke="none" filter="url(#glow)"/>
+    <path d="M75 18 L130 45 L130 80 Q130 112 75 131 Q20 112 20 80 L20 45 Z"
+          fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+    <!-- Network nodes -->
+    <circle cx="75" cy="52" r="9" fill="white" opacity="0.95"/>
+    <circle cx="48" cy="82" r="7" fill="white" opacity="0.85"/>
+    <circle cx="102" cy="82" r="7" fill="white" opacity="0.85"/>
+    <circle cx="58" cy="110" r="5.5" fill="white" opacity="0.75"/>
+    <circle cx="92" cy="110" r="5.5" fill="white" opacity="0.75"/>
+    <!-- Connection lines -->
+    <line x1="75" y1="52" x2="48" y2="82" stroke="white" stroke-width="1.5" opacity="0.5"/>
+    <line x1="75" y1="52" x2="102" y2="82" stroke="white" stroke-width="1.5" opacity="0.5"/>
+    <line x1="48" y1="82" x2="58" y2="110" stroke="white" stroke-width="1.2" opacity="0.4"/>
+    <line x1="102" y1="82" x2="92" y2="110" stroke="white" stroke-width="1.2" opacity="0.4"/>
+    <line x1="48" y1="82" x2="102" y2="82" stroke="white" stroke-width="1.2" opacity="0.3"/>
+    <line x1="58" y1="110" x2="92" y2="110" stroke="white" stroke-width="1" opacity="0.3"/>
+    <!-- Checkmark -->
+    <polyline points="69,52 73,57 82,47" fill="none" stroke="#1a56db" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Title -->
+  <text x="440" y="240" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="52" font-weight="700" fill="white" letter-spacing="-1">
+    Agent Decision Protocol
+  </text>
+
+  <!-- Accent line -->
+  <rect x="440" y="265" width="120" height="3" rx="1.5" fill="url(#accentLine)"/>
+
+  <!-- Subtitle -->
+  <text x="440" y="310" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" fill="#94a3b8" font-weight="400">
+    The open governance framework for autonomous AI agents
+  </text>
+
+  <!-- Three pillars -->
+  <g transform="translate(440, 370)">
+    <!-- Pillar 1 -->
+    <rect x="0" y="0" width="220" height="44" rx="8" fill="rgba(59,130,246,0.12)" stroke="rgba(59,130,246,0.3)" stroke-width="1"/>
+    <text x="110" y="28" font-family="system-ui, sans-serif" font-size="16" fill="#93c5fd" text-anchor="middle" font-weight="500">Classify Decisions</text>
+
+    <!-- Pillar 2 -->
+    <rect x="240" y="0" width="220" height="44" rx="8" fill="rgba(139,92,246,0.12)" stroke="rgba(139,92,246,0.3)" stroke-width="1"/>
+    <text x="350" y="28" font-family="system-ui, sans-serif" font-size="16" fill="#c4b5fd" text-anchor="middle" font-weight="500">Enforce Policies</text>
+
+    <!-- Pillar 3 -->
+    <rect x="480" y="0" width="220" height="44" rx="8" fill="rgba(59,130,246,0.12)" stroke="rgba(59,130,246,0.3)" stroke-width="1"/>
+    <text x="590" y="28" font-family="system-ui, sans-serif" font-size="16" fill="#93c5fd" text-anchor="middle" font-weight="500">Prove Compliance</text>
+  </g>
+
+  <!-- Regulatory badges -->
+  <g transform="translate(440, 450)">
+    <text x="0" y="16" font-family="system-ui, sans-serif" font-size="14" fill="#64748b">Compatible with</text>
+    <text x="120" y="16" font-family="system-ui, sans-serif" font-size="14" fill="#94a3b8" font-weight="500">EU AI Act</text>
+    <text x="210" y="16" font-family="system-ui, sans-serif" font-size="14" fill="#64748b">|</text>
+    <text x="228" y="16" font-family="system-ui, sans-serif" font-size="14" fill="#94a3b8" font-weight="500">NIST AI RMF</text>
+    <text x="340" y="16" font-family="system-ui, sans-serif" font-size="14" fill="#64748b">|</text>
+    <text x="358" y="16" font-family="system-ui, sans-serif" font-size="14" fill="#94a3b8" font-weight="500">ISO 42001</text>
+    <text x="452" y="16" font-family="system-ui, sans-serif" font-size="14" fill="#64748b">|</text>
+    <text x="470" y="16" font-family="system-ui, sans-serif" font-size="14" fill="#94a3b8" font-weight="500">Loi 25</text>
+    <text x="530" y="16" font-family="system-ui, sans-serif" font-size="14" fill="#64748b">|</text>
+    <text x="548" y="16" font-family="system-ui, sans-serif" font-size="14" fill="#94a3b8" font-weight="500">Singapore MGF</text>
+  </g>
+
+  <!-- Bottom bar -->
+  <rect x="0" y="580" width="1280" height="60" fill="rgba(0,0,0,0.3)"/>
+  <text x="120" y="616" font-family="system-ui, sans-serif" font-size="16" fill="#64748b">
+    gouvernance.ai
+  </text>
+  <text x="280" y="616" font-family="system-ui, sans-serif" font-size="16" fill="#475569">|</text>
+  <text x="310" y="616" font-family="system-ui, sans-serif" font-size="16" fill="#64748b">
+    Apache 2.0
+  </text>
+  <text x="430" y="616" font-family="system-ui, sans-serif" font-size="16" fill="#475569">|</text>
+  <text x="460" y="616" font-family="system-ui, sans-serif" font-size="16" fill="#64748b">
+    Open Standard
+  </text>
+  <text x="620" y="616" font-family="system-ui, sans-serif" font-size="16" fill="#475569">|</text>
+  <text x="650" y="616" font-family="system-ui, sans-serif" font-size="16" fill="#64748b">
+    v0.1.0
+  </text>
+</svg>

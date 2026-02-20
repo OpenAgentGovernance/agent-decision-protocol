@@ -1,0 +1,25 @@
+title: "Show and Tell"
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share your ADP implementation, integration, or use case with the community!
+  - type: textarea
+    attributes:
+      label: "What did you build?"
+      description: "Describe your implementation or use case."
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: "Tech stack"
+      description: "What frameworks, languages, or tools did you use?"
+    validations:
+      required: false
+  - type: textarea
+    attributes:
+      label: "Lessons learned"
+      description: "Any insights, challenges, or tips for others?"
+    validations:
+      required: false
