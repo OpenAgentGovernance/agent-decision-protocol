@@ -4,7 +4,7 @@ message: "If you reference ADP, please cite it using the metadata in this file."
 type: dataset
 authors:
   - given-names: Florian
-    family-names: Bromberger
+    family-names: Brobst
 url: "https://github.com/OpenAgentGovernance/agent-decision-protocol"
 repository-code: "https://github.com/OpenAgentGovernance/agent-decision-protocol"
 license: Apache-2.0
