@@ -1,0 +1,42 @@
+{
+  "$schema": "../docs/specs/schemas/policy-schema.schema.json",
+  "_comment": "Example: Policy requiring human approval for all external communications",
+
+  "policy_id": "POL-COM-001",
+  "name": "External Communication Control",
+  "description": "No agent may send external communications (email, SMS, webhooks) without prior human approval, regardless of autonomy level.",
+  "category": "communication",
+  "version": "1.0.0",
+
+  "rule": {
+    "condition": {
+      "action_type": "external_communication",
+      "targets": ["email", "sms", "api_webhook_external", "social_media"],
+      "applies_to": {
+        "autonomy_levels": ["A1", "A2", "A3", "A4", "A5"],
+        "agent_ids": "*"
+      }
+    },
+    "requirement": "human_approval",
+    "escalation_to": "department_lead",
+    "max_response_time": "1h",
+    "timeout_action": "block"
+  },
+
+  "regulatory_mapping": [
+    "loi25_art12",
+    "eu_ai_act_art14",
+    "nist_govern_1_2"
+  ],
+
+  "severity": "high",
+  "active": true,
+  "effective_date": "2026-02-01T00:00:00Z",
+
+  "metadata": {
+    "created_by": "compliance-team@company.com",
+    "approved_by": "legal-dept@company.com",
+    "review_frequency": "quarterly",
+    "next_review": "2026-05-01T00:00:00Z"
+  }
+}

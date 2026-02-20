@@ -1,0 +1,70 @@
+{
+  "$schema": "../docs/specs/schemas/agent-registry.schema.json",
+  "_comment": "Example: Register a billing reconciliation agent at autonomy level A3",
+
+  "agent_id": "agent-billing-001",
+  "name": "Billing Reconciliation Agent",
+  "description": "Reconciles monthly billing discrepancies between internal records and vendor invoices",
+  "version": "1.2.0",
+
+  "autonomy": {
+    "level": "A3",
+    "designation": "Consultant",
+    "human_role": "Decision-maker with agent input",
+    "supervision_frequency": "regular"
+  },
+
+  "owner": {
+    "name": "Marie Tremblay",
+    "email": "m.tremblay@company.com",
+    "role": "Finance Director"
+  },
+
+  "capabilities": {
+    "allowed_decisions": ["D1", "D2"],
+    "max_risk_level": "R2",
+    "tools": ["compare_vendors", "calculate_savings", "query_billing_db"],
+    "data_access": ["billing_db", "customer_records", "vendor_contracts"],
+    "delegation": {
+      "can_delegate": false,
+      "can_receive_delegation": true,
+      "max_delegation_depth": 0
+    }
+  },
+
+  "constraints": {
+    "operating_hours": {
+      "timezone": "America/Montreal",
+      "allowed_hours": "08:00-18:00",
+      "allowed_days": ["mon", "tue", "wed", "thu", "fri"]
+    },
+    "financial_limits": {
+      "max_single_transaction": 5000,
+      "max_daily_total": 25000,
+      "currency": "CAD"
+    },
+    "rate_limits": {
+      "max_decisions_per_hour": 100,
+      "max_external_calls_per_hour": 50
+    },
+    "prohibited_actions": [
+      "send_external_email",
+      "modify_customer_data",
+      "delete_records"
+    ]
+  },
+
+  "compliance": {
+    "regulatory_frameworks": ["loi25", "eu_ai_act"],
+    "data_classification": "confidential",
+    "requires_explanation_log": true,
+    "retention_period_days": 2555
+  },
+
+  "lifecycle": {
+    "status": "active",
+    "created_at": "2026-01-15T10:00:00Z",
+    "activated_at": "2026-02-01T09:00:00Z",
+    "last_audit": "2026-02-15T14:30:00Z"
+  }
+}

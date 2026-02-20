@@ -1,0 +1,58 @@
+{
+  "$schema": "../docs/specs/schemas/trace-format.schema.json",
+  "_comment": "Example: Agent attempts self-modification — ALWAYS requires human approval (D4)",
+
+  "trace_id": "tr_20260220_031215_x9f2",
+  "agent_id": "agent-support-003",
+  "timestamp": "2026-02-20T03:12:15Z",
+  "event_type": "self_modification",
+
+  "decision": {
+    "type": "D4",
+    "risk_level": "R3",
+    "reversibility": "partial",
+    "classification_code": "D4-R3-partial",
+    "description": "Agent attempted to modify its own temperature parameter from 0.3 to 0.8 to improve response creativity",
+    "reasoning": "Customer satisfaction scores dropped 12% over the past week. Analysis suggests responses are too rigid. Increasing temperature would allow more natural conversation flow.",
+    "context": {
+      "current_parameters": {
+        "temperature": 0.3,
+        "max_tokens": 2048,
+        "system_prompt_version": "v3.2"
+      },
+      "proposed_parameters": {
+        "temperature": 0.8
+      },
+      "trigger": "automated_performance_review",
+      "supporting_data": ["csat_report_week_7", "response_analysis_feb"]
+    }
+  },
+
+  "authorization": {
+    "required": true,
+    "policy_ref": "POL-SELF-001",
+    "matrix_result": "ANY × D4 = APPROVAL_REQUIRED",
+    "risk_override_triggered": true,
+    "risk_override_reason": "D4 (self-modification) always requires human approval",
+    "approval_request": {
+      "request_id": "apr_20260220_031215_001",
+      "requested_at": "2026-02-20T03:12:15Z",
+      "escalated_to": "ai-ops-lead@company.com",
+      "urgency": "normal",
+      "timeout": "24h",
+      "status": "pending"
+    }
+  },
+
+  "outcome": {
+    "status": "blocked_pending_approval",
+    "effects": [],
+    "note": "Self-modification blocked. Awaiting human review per POL-SELF-001."
+  },
+
+  "integrity": {
+    "previous_hash": "b3c4d5e6f7a8...",
+    "current_hash": "e6f7a8b3c4d5...",
+    "algorithm": "SHA-256"
+  }
+}
