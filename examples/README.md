@@ -1,6 +1,6 @@
 # ADP Examples
 
-Copy-paste examples for integrating the Agent Decision Protocol.
+Schema-validated examples for integrating the Agent Decision Protocol.
 
 | Example | Description | Key Concepts |
 |---------|-------------|--------------|
@@ -9,11 +9,29 @@ Copy-paste examples for integrating the Agent Decision Protocol.
 | [define-policy.json](define-policy.json) | Define an external communication control policy | Policy Schema, Regulatory Mapping, Escalation |
 | [trace-self-modification.json](trace-self-modification.json) | Agent self-modification blocked pending approval | D4 Self-Modification, Mandatory Approval, Risk Override |
 
-## Usage
+## Validation
 
-These examples follow the JSON schemas defined in the [specification documents](../docs/specs/). Copy any example as a starting point for your own integration.
+All examples are validated against their JSON schemas in CI. You can also validate locally:
+
+```bash
+npm install
+npx tsx src/scripts/validate-examples.ts
+```
 
 Each example includes:
-- A `$schema` reference to the relevant specification
+- A `$schema` reference pointing to the corresponding JSON Schema in `docs/specs/schemas/`
 - A `_comment` field explaining the scenario
 - Realistic but fictional data
+
+## Using with TypeScript
+
+You can also validate examples programmatically:
+
+```typescript
+import { validateTrace, validateAgentRegistry, validatePolicy } from '@adp/core';
+
+const result = validateTrace(myTraceData);
+if (!result.valid) {
+  console.error('Validation errors:', result.errors);
+}
+```

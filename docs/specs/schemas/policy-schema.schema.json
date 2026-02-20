@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentdecisionprotocol.org/schemas/policy-schema.schema.json",
+  "title": "ADP Governance Policy",
+  "description": "Schema for machine-enforceable governance rules per ADP Spec 05",
+  "type": "object",
+  "required": ["policy_id", "name", "rule", "severity", "active"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "_comment": { "type": "string" },
+    "policy_id": { "$ref": "common.schema.json#/$defs/PolicyId" },
+    "name": { "type": "string" },
+    "description": { "type": "string" },
+    "category": { "$ref": "common.schema.json#/$defs/PolicyCategory" },
+    "version": { "type": "integer", "minimum": 1 },
+    "rule": {
+      "type": "object",
+      "required": ["condition", "requirement"],
+      "properties": {
+        "condition": {
+          "type": "object",
+          "properties": {
+            "agent_ids": { "type": "array", "items": { "type": "string" } },
+            "autonomy_levels": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/AutonomyLevel" } },
+            "decision_types": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/DecisionType" } },
+            "risk_levels": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/RiskLevel" } },
+            "action_type": { "type": "string" },
+            "data_categories": { "type": "array", "items": { "type": "string" } },
+            "targets": { "type": "array", "items": { "type": "string" } },
+            "schedule": {
+              "type": "object",
+              "properties": {
+                "active_hours": { "type": "string" },
+                "timezone": { "type": "string" }
+              }
+            }
+          }
+        },
+        "requirement": { "$ref": "common.schema.json#/$defs/Requirement" },
+        "escalation_to": { "type": "string" },
+        "max_response_time": { "type": "string" },
+        "timeout_action": { "type": "string" }
+      }
+    },
+    "regulatory_mapping": { "type": "array", "items": { "type": "string" } },
+    "severity": { "$ref": "common.schema.json#/$defs/Severity" },
+    "active": { "type": "boolean" },
+    "effective_date": { "type": "string", "format": "date-time" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "created_by": { "type": "string" },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "created_by": { "type": "string" },
+        "approved_by": { "type": "string" },
+        "review_frequency": { "type": "string" },
+        "next_review": { "type": "string", "format": "date-time" }
+      }
+    }
+  }
+}

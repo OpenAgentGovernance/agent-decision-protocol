@@ -5,6 +5,29 @@ All notable changes to the Agent Decision Protocol will be documented in this fi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-02-19
+
+### Added
+
+- **JSON Schemas** (v0.2): Machine-readable validation schemas for 4 core specifications
+  - `common.schema.json` — Shared definitions with 17 reusable enums and 4 regex patterns
+  - `trace-format.schema.json` — Decision trace event validation (Spec 03)
+  - `policy-schema.schema.json` — Governance policy validation (Spec 05)
+  - `agent-registry.schema.json` — Agent registry entry validation (Spec 07)
+  - `authorization-matrix.schema.json` — Matrix configuration validation (Spec 04)
+- **TypeScript Reference Implementation** (`src/`): Full SDK for building ADP-compliant systems
+  - **Types**: Complete TypeScript interfaces matching all JSON schemas
+  - **Core logic**: `classify()`, `authorize()`, `evaluatePolicy()`, `generateTraceId()`, `hashTrace()`, `verifyChain()`
+  - **Validators**: AJV-based schema validation for all 4 document types
+  - **Builders**: Fluent API builders for TraceEvent, Policy, and AgentRegistry with auto-generated fields
+  - **Tests**: Full test suite with vitest covering all 48 classification combinations, 20 matrix cells, 5 override rules
+- **CI Pipeline upgrade**: Real JSON Schema validation + TypeScript compilation + test execution
+
+### Changed
+
+- **Examples updated**: All 4 JSON examples aligned with formal schemas (field names, structure, enums)
+- **CI workflow**: Upgraded from JSON.parse-only to full schema validation with ajv
+
 ## [0.1.0] - 2026-02-20
 
 ### Added

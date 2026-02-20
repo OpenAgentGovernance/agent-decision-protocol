@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentdecisionprotocol.org/schemas/authorization-matrix.schema.json",
+  "title": "ADP Authorization Matrix Configuration",
+  "description": "Schema for authorization matrix configuration per ADP Spec 04",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "_comment": { "type": "string" },
+    "organization_id": { "type": "string" },
+    "version": { "type": "string" },
+    "effective_date": { "type": "string", "format": "date-time" },
+    "base_matrix": {
+      "type": "object",
+      "patternProperties": {
+        "^A[1-5]$": {
+          "type": "object",
+          "patternProperties": {
+            "^D[1-4]$": { "$ref": "common.schema.json#/$defs/MatrixResult" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "risk_overrides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["condition", "override_to"],
+        "properties": {
+          "condition": { "type": "string" },
+          "override_to": { "$ref": "common.schema.json#/$defs/MatrixResult" },
+          "immutable": { "type": "boolean" }
+        }
+      }
+    },
+    "escalation_defaults": {
+      "type": "object",
+      "properties": {
+        "low_timeout_hours": { "type": "number" },
+        "normal_timeout_hours": { "type": "number" },
+        "high_timeout_hours": { "type": "number" },
+        "critical_timeout_hours": { "type": "number" },
+        "timeout_action": { "$ref": "common.schema.json#/$defs/TimeoutAction" }
+      }
+    }
+  }
+}

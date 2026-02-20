@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentdecisionprotocol.org/schemas/agent-registry.schema.json",
+  "title": "ADP Agent Registry Entry",
+  "description": "Schema for agent registration per ADP Spec 07",
+  "type": "object",
+  "required": ["agent_id", "name", "description", "autonomy", "owner", "status", "created_at"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "_comment": { "type": "string" },
+    "agent_id": { "$ref": "common.schema.json#/$defs/AgentId" },
+    "name": { "type": "string" },
+    "description": { "type": "string" },
+    "version": { "type": "string" },
+    "status": { "$ref": "common.schema.json#/$defs/AgentStatus" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "activated_at": { "type": "string", "format": "date-time" },
+    "last_audit": { "type": "string", "format": "date-time" },
+    "autonomy": {
+      "type": "object",
+      "required": ["level"],
+      "properties": {
+        "level": { "$ref": "common.schema.json#/$defs/AutonomyLevel" },
+        "allowed_decisions": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/DecisionType" } },
+        "max_risk_level": { "$ref": "common.schema.json#/$defs/RiskLevel" },
+        "self_modification_allowed": { "type": "boolean", "default": false },
+        "designation": { "type": "string" },
+        "human_role": { "type": "string" },
+        "supervision_frequency": { "type": "string" }
+      }
+    },
+    "owner": {
+      "type": "object",
+      "required": ["email", "name"],
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "name": { "type": "string" },
+        "department": { "type": "string" },
+        "role": { "type": "string" }
+      }
+    },
+    "escalation_chain": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["email", "name"],
+        "properties": {
+          "email": { "type": "string", "format": "email" },
+          "name": { "type": "string" },
+          "role": { "type": "string" }
+        }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "properties": {
+        "tools": { "type": "array", "items": { "type": "string" } },
+        "data_access": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["source", "access_level"],
+            "properties": {
+              "source": { "type": "string" },
+              "access_level": { "$ref": "common.schema.json#/$defs/DataAccessLevel" },
+              "data_classification": { "$ref": "common.schema.json#/$defs/DataClassification" }
+            }
+          }
+        },
+        "can_delegate_to": { "type": "array", "items": { "type": "string" } },
+        "external_access": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "properties": {
+        "operating_hours": {
+          "type": "object",
+          "properties": {
+            "start": { "type": "string" },
+            "end": { "type": "string" },
+            "timezone": { "type": "string" }
+          }
+        },
+        "rate_limits": {
+          "type": "object",
+          "properties": {
+            "decisions_per_hour": { "type": "integer", "minimum": 0 },
+            "external_actions_per_hour": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "financial_limits": {
+          "type": "object",
+          "properties": {
+            "max_transaction_amount": { "type": "number", "minimum": 0 },
+            "max_daily_total": { "type": "number", "minimum": 0 },
+            "currency": { "type": "string" }
+          }
+        },
+        "prohibited_actions": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "compliance": {
+      "type": "object",
+      "properties": {
+        "applicable_regulations": { "type": "array", "items": { "type": "string" } },
+        "risk_assessment_date": { "type": "string", "format": "date" },
+        "next_review_date": { "type": "string", "format": "date" },
+        "eu_ai_act_risk_class": { "$ref": "common.schema.json#/$defs/EuAiActRiskClass" },
+        "impact_assessment_ref": { "type": "string" }
+      }
+    },
+    "technical": {
+      "type": "object",
+      "properties": {
+        "model_provider": { "type": "string" },
+        "model_id": { "type": "string" },
+        "framework": { "type": "string" },
+        "mcp_servers": { "type": "array", "items": { "type": "string" } },
+        "observability": {
+          "type": "object",
+          "properties": {
+            "provider": { "type": "string" },
+            "trace_endpoint": { "type": "string" }
+          }
+        }
+      }
+    },
+    "change_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "timestamp": { "type": "string", "format": "date-time" },
+          "changed_by": { "type": "string" },
+          "field_changed": { "type": "string" },
+          "old_value": {},
+          "new_value": {},
+          "reason": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -2,7 +2,7 @@
   "$schema": "../docs/specs/schemas/trace-format.schema.json",
   "_comment": "Example: Agent attempts self-modification — ALWAYS requires human approval (D4)",
 
-  "trace_id": "tr_20260220_031215_x9f2",
+  "trace_id": "tr_20260220_031215_a9f2",
   "agent_id": "agent-support-003",
   "timestamp": "2026-02-20T03:12:15Z",
   "event_type": "self_modification",
@@ -51,8 +51,8 @@
   },
 
   "integrity": {
-    "previous_hash": "b3c4d5e6f7a8...",
-    "current_hash": "e6f7a8b3c4d5...",
+    "previous_hash": "b3c4d5e6f7a80000000000000000000000000000000000000000000000000000",
+    "hash": "e6f7a8b3c4d50000000000000000000000000000000000000000000000000000",
     "algorithm": "SHA-256"
   }
 }

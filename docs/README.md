@@ -12,9 +12,43 @@
 | 06 | [Regulatory Mapping](specs/06-regulatory-mapping.md) | Mappings to EU AI Act, Loi 25, NIST, ISO 42001, Singapore MGF, IEEE 7001 |
 | 07 | [Agent Registry](specs/07-agent-registry.md) | Structured inventory schema for AI agents in an organization |
 
+## JSON Schemas (v0.2)
+
+Machine-readable validation schemas for all core specifications:
+
+| Schema | Validates | Spec |
+|--------|-----------|------|
+| [common.schema.json](specs/schemas/common.schema.json) | Shared definitions — 17 enums, 4 regex patterns | All |
+| [trace-format.schema.json](specs/schemas/trace-format.schema.json) | Decision trace events | [03](specs/03-trace-format.md) |
+| [policy-schema.schema.json](specs/schemas/policy-schema.schema.json) | Governance policies | [05](specs/05-policy-schema.md) |
+| [agent-registry.schema.json](specs/schemas/agent-registry.schema.json) | Agent registry entries | [07](specs/07-agent-registry.md) |
+| [authorization-matrix.schema.json](specs/schemas/authorization-matrix.schema.json) | Matrix configuration | [04](specs/04-authorization-matrix.md) |
+
+## TypeScript Reference Implementation (v0.2)
+
+The `src/` directory contains a complete TypeScript SDK:
+
+| Module | Description |
+|--------|-------------|
+| `src/types/` | TypeScript interfaces matching all JSON schemas |
+| `src/core/` | Core logic: `classify()`, `authorize()`, `evaluatePolicy()`, `generateTraceId()`, `hashTrace()`, `verifyChain()` |
+| `src/validators/` | AJV-based schema validators for all document types |
+| `src/builders/` | Fluent API builders: `TraceEventBuilder`, `PolicyBuilder`, `AgentRegistryBuilder` |
+| `src/__tests__/` | 60 tests covering all matrix cells, overrides, and edge cases |
+
+### Usage
+
+```typescript
+import {
+  classify, authorize, evaluatePolicy,
+  TraceEventBuilder, PolicyBuilder, AgentRegistryBuilder,
+  validateTrace, validatePolicy,
+} from '@adp/core';
+```
+
 ## Examples
 
-See the [examples/](../examples/) directory for copy-paste integration examples.
+See the [examples/](../examples/) directory for schema-validated integration examples.
 
 ## White Paper
 

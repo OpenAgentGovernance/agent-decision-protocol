@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentdecisionprotocol.org/schemas/trace-format.schema.json",
+  "title": "ADP Decision Trace Event",
+  "description": "Schema for logging agent decisions per ADP Spec 03",
+  "type": "object",
+  "required": ["trace_id", "event_type", "agent_id", "timestamp", "decision", "authorization"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "_comment": { "type": "string" },
+    "trace_id": { "$ref": "common.schema.json#/$defs/TraceId" },
+    "event_type": { "$ref": "common.schema.json#/$defs/EventType" },
+    "agent_id": { "type": "string" },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "session_id": { "type": "string" },
+    "parent_trace_id": { "type": "string" },
+    "decision": {
+      "type": "object",
+      "required": ["type", "risk_level", "reversibility", "description"],
+      "properties": {
+        "type": { "$ref": "common.schema.json#/$defs/DecisionType" },
+        "risk_level": { "$ref": "common.schema.json#/$defs/RiskLevel" },
+        "reversibility": { "$ref": "common.schema.json#/$defs/Reversibility" },
+        "classification_code": { "$ref": "common.schema.json#/$defs/ClassificationCode" },
+        "description": { "type": "string" },
+        "reasoning": { "type": "string" },
+        "alternatives_considered": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["option", "reason_rejected"],
+            "properties": {
+              "option": { "type": "string" },
+              "description": { "type": "string" },
+              "reason_rejected": { "type": "string" }
+            }
+          }
+        },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "context": { "type": "object" }
+      }
+    },
+    "authorization": {
+      "type": "object",
+      "required": ["required", "matrix_result"],
+      "properties": {
+        "required": { "type": "boolean" },
+        "matrix_result": { "type": "string" },
+        "approved": { "type": "boolean" },
+        "approved_by": { "type": "string" },
+        "approved_at": { "type": "string", "format": "date-time" },
+        "policy_ref": { "type": "string" },
+        "risk_override_triggered": { "type": "boolean" },
+        "risk_override_reason": { "type": "string" },
+        "approval_request": {
+          "type": "object",
+          "properties": {
+            "request_id": { "type": "string" },
+            "requested_at": { "type": "string", "format": "date-time" },
+            "escalated_to": { "type": "string" },
+            "urgency": { "type": "string", "enum": ["low", "normal", "high", "critical"] },
+            "timeout": { "type": "string" },
+            "status": { "type": "string" }
+          }
+        }
+      }
+    },
+    "outcome": {
+      "type": "object",
+      "properties": {
+        "status": { "$ref": "common.schema.json#/$defs/OutcomeStatus" },
+        "effects": { "type": "array", "items": { "type": "string" } },
+        "error": { "type": "string" },
+        "reversible": { "type": "boolean" },
+        "revert_procedure": { "type": "string" },
+        "note": { "type": "string" }
+      }
+    },
+    "regulatory": {
+      "type": "object",
+      "properties": {
+        "personal_data_involved": { "type": "boolean" },
+        "data_subjects_affected": { "type": "integer", "minimum": 0 },
+        "applicable_regulations": { "type": "array", "items": { "type": "string" } },
+        "explanation_available": { "type": "boolean" }
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "properties": {
+        "hash": { "type": "string" },
+        "previous_hash": { "type": "string" },
+        "algorithm": { "type": "string" }
+      }
+    },
+    "self_modification": {
+      "type": "object",
+      "properties": {
+        "component_modified": { "type": "string" },
+        "modification_type": { "type": "string" },
+        "before": {},
+        "after": {},
+        "justification": { "type": "string" },
+        "impact_assessment": { "type": "string" }
+      }
+    },
+    "interaction": {
+      "type": "object",
+      "properties": {
+        "target_agent_id": { "type": "string" },
+        "direction": { "type": "string" },
+        "protocol": { "type": "string" },
+        "tool_called": { "type": "string" },
+        "request_summary": { "type": "string" },
+        "response_summary": { "type": "string" },
+        "data_shared": { "type": "array", "items": { "type": "string" } },
+        "data_received": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

@@ -8,7 +8,7 @@ authors:
 url: "https://github.com/OpenAgentGovernance/agent-decision-protocol"
 repository-code: "https://github.com/OpenAgentGovernance/agent-decision-protocol"
 license: Apache-2.0
-version: "0.1.0"
+version: "0.2.0"
 date-released: "2026-02-20"
 abstract: "An open governance framework for autonomous AI agents. Defines how to classify, document, and govern decisions made by AI agents, with built-in regulatory compatibility for EU AI Act, Quebec Law 25, NIST AI RMF, ISO 42001, and Singapore MGF."
 keywords:

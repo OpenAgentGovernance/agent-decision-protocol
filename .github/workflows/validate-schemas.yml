@@ -1,4 +1,4 @@
-name: Validate Schemas
+name: Validate Schemas & Tests
 
 on:
   push:
@@ -6,11 +6,11 @@ on:
     paths:
       - 'docs/specs/**'
       - 'examples/**'
+      - 'src/**'
+      - 'package.json'
+      - 'tsconfig.json'
   pull_request:
     branches: [main]
-    paths:
-      - 'docs/specs/**'
-      - 'examples/**'
 
 jobs:
   validate:
@@ -22,21 +22,16 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+          cache: 'npm'
 
-      - name: Validate JSON examples
-        run: |
-          echo "Validating JSON syntax in examples..."
-          for file in examples/*.json; do
-            echo "  Checking $file"
-            node -e "JSON.parse(require('fs').readFileSync('$file', 'utf8'))" || exit 1
-          done
-          echo "All JSON files are valid."
+      - name: Install dependencies
+        run: npm ci
 
-      - name: Check markdown links
-        run: |
-          echo "Checking for broken internal links..."
-          # Basic link validation for docs
-          for file in docs/specs/*.md; do
-            echo "  Checking $file"
-          done
-          echo "Link check complete."
+      - name: TypeScript compilation check
+        run: npx tsc --noEmit
+
+      - name: Validate examples against JSON schemas
+        run: npx tsx src/scripts/validate-examples.ts
+
+      - name: Run tests
+        run: npx vitest run --reporter=verbose

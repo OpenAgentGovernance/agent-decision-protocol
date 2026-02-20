@@ -6,32 +6,31 @@
   "name": "External Communication Control",
   "description": "No agent may send external communications (email, SMS, webhooks) without prior human approval, regardless of autonomy level.",
   "category": "communication",
-  "version": "1.0.0",
+  "version": 1,
 
   "rule": {
     "condition": {
       "action_type": "external_communication",
       "targets": ["email", "sms", "api_webhook_external", "social_media"],
-      "applies_to": {
-        "autonomy_levels": ["A1", "A2", "A3", "A4", "A5"],
-        "agent_ids": "*"
-      }
+      "autonomy_levels": ["A1", "A2", "A3", "A4", "A5"],
+      "agent_ids": []
     },
     "requirement": "human_approval",
     "escalation_to": "department_lead",
-    "max_response_time": "1h",
+    "max_response_time": "PT1H",
     "timeout_action": "block"
   },
 
   "regulatory_mapping": [
     "loi25_art12",
     "eu_ai_act_art14",
-    "nist_govern_1_2"
+    "nist_rmf_govern"
   ],
 
   "severity": "high",
   "active": true,
   "effective_date": "2026-02-01T00:00:00Z",
+  "created_by": "compliance-team@company.com",
 
   "metadata": {
     "created_by": "compliance-team@company.com",

@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue.svg" alt="License"></a>
-  <a href="#"><img src="https://img.shields.io/badge/version-0.1.0-orange.svg" alt="Version"></a>
+  <a href="#"><img src="https://img.shields.io/badge/version-0.2.0-orange.svg" alt="Version"></a>
   <a href="#"><img src="https://img.shields.io/badge/status-draft-yellow.svg" alt="Status"></a>
   <a href="#regulatory-compatibility"><img src="https://img.shields.io/badge/EU%20AI%20Act-compatible-green.svg" alt="EU AI Act"></a>
   <a href="#regulatory-compatibility"><img src="https://img.shields.io/badge/Loi%2025%20QC-compatible-green.svg" alt="Loi 25"></a>
@@ -145,42 +145,59 @@ graph TD
 
 ## Quick Start
 
-### 1. Register an agent
+### Install
 
-```json
-{
-  "agent_id": "agent-billing-001",
-  "name": "Billing Reconciliation Agent",
-  "autonomy_level": "A3",
-  "owner": "finance-team@company.com",
-  "allowed_decisions": ["D1", "D2"],
-  "max_risk_level": "R2",
-  "data_access": ["billing_db", "customer_records"]
-}
+```bash
+npm install    # requires Node.js 20+
 ```
 
-### 2. Log a decision trace
+### 1. Register an agent (TypeScript)
 
-```json
-{
-  "trace_id": "tr_20260220_143052_a7b3",
-  "agent_id": "agent-billing-001",
-  "event_type": "decision",
-  "decision": {
-    "type": "D2",
-    "risk_level": "R2",
-    "reversibility": "partial",
-    "description": "Selected vendor B over vendor A for payment processing",
-    "reasoning": "Vendor B offers 15% lower fees with equivalent SLA"
-  },
-  "authorization": {
-    "required": false,
-    "matrix_result": "A3 × D2 = AUTHORIZED"
-  }
-}
+```typescript
+import { AgentRegistryBuilder } from '@adp/core';
+
+const agent = new AgentRegistryBuilder()
+  .agentId('agent-billing-001')
+  .name('Billing Reconciliation Agent')
+  .description('Reconciles monthly billing discrepancies')
+  .autonomy('A3', ['D1', 'D2'], 'R2')
+  .owner({ name: 'Finance Team', email: 'finance@company.com' })
+  .build();
 ```
 
-### 3. Check the authorization matrix
+### 2. Classify & authorize a decision
+
+```typescript
+import { classify, authorize } from '@adp/core';
+
+const code = classify('D2', 'R2', 'partial');
+// → "D2-R2-partial"
+
+const result = authorize('A3', 'D2');
+// → { result: "authorized", overrideApplied: false, reasons: [] }
+```
+
+### 3. Log a decision trace
+
+```typescript
+import { TraceEventBuilder } from '@adp/core';
+
+const trace = new TraceEventBuilder()
+  .agentId('agent-billing-001')
+  .eventType('decision')
+  .decision({
+    type: 'D2', risk_level: 'R2', reversibility: 'partial',
+    classification_code: 'D2-R2-partial',
+    description: 'Selected vendor B over vendor A',
+    reasoning: 'Vendor B offers 15% lower fees with equivalent SLA',
+  })
+  .authorization({ required: false, matrix_result: 'A3 × D2 = AUTHORIZED' })
+  .withIntegrity()
+  .build();
+// → Complete trace event with auto-generated trace_id, timestamp, and SHA-256 hash
+```
+
+### 4. Check the authorization matrix
 
 ```
                 D1              D2             D3              D4
@@ -196,22 +213,32 @@ graph TD
  ⚡ Risk R3–R4 ALWAYS triggers escalation, regardless of matrix.
 ```
 
-### 4. Define a governance policy
+### 5. Define a governance policy
 
-```json
-{
-  "policy_id": "POL-COM-001",
-  "name": "External Communication Control",
-  "rule": {
-    "condition": {
-      "action_type": "external_communication",
-      "targets": ["email", "sms", "api_webhook_external"]
-    },
-    "requirement": "human_approval",
-    "escalation_to": "department_lead"
-  },
-  "regulatory_mapping": ["loi25_art12", "eu_ai_act_art14"]
-}
+```typescript
+import { PolicyBuilder } from '@adp/core';
+
+const policy = new PolicyBuilder()
+  .policyId('POL-COM-001')
+  .name('External Communication Control')
+  .category('communication')
+  .severity('high')
+  .rule({
+    condition: { action_type: 'external_communication', autonomy_levels: ['A1','A2','A3','A4','A5'] },
+    requirement: 'human_approval',
+    max_response_time: 'PT1H',
+  })
+  .regulatoryMapping(['loi25_art12', 'eu_ai_act_art14'])
+  .build();
+```
+
+### 6. Validate data against schemas
+
+```typescript
+import { validateTrace, validatePolicy, validateAgentRegistry } from '@adp/core';
+
+const result = validateTrace(traceData);
+if (!result.valid) console.error(result.errors);
 ```
 
 ---
@@ -285,45 +312,44 @@ ADP is designed to satisfy **multiple regulatory frameworks simultaneously**:
 ```
 agent-decision-protocol/
 ├── README.md                     ← You are here
+├── package.json                  ← @adp/core v0.2.0 (ESM)
+├── tsconfig.json                 ← TypeScript strict config
+├── vitest.config.ts              ← Test runner config
 ├── LICENSE                       ← Apache 2.0
-├── CITATION.cff                  ← Cite this project
-├── CONTRIBUTING.md               ← How to contribute
-├── CODE_OF_CONDUCT.md            ← Community standards
 ├── CHANGELOG.md                  ← Version history
-├── SECURITY.md                   ← Security policy
 ├── docs/
 │   ├── README.md                 ← Documentation index
-│   └── specs/                    ← Full technical specifications
+│   └── specs/
 │       ├── 01-autonomy-taxonomy.md
 │       ├── 02-decision-classification.md
 │       ├── 03-trace-format.md
 │       ├── 04-authorization-matrix.md
 │       ├── 05-policy-schema.md
 │       ├── 06-regulatory-mapping.md
-│       └── 07-agent-registry.md
-├── examples/                     ← Copy-paste integration examples
-│   ├── README.md                 ← Examples index
+│       ├── 07-agent-registry.md
+│       └── schemas/              ← JSON Schema validation (v0.2)
+│           ├── common.schema.json
+│           ├── trace-format.schema.json
+│           ├── policy-schema.schema.json
+│           ├── agent-registry.schema.json
+│           └── authorization-matrix.schema.json
+├── examples/                     ← Schema-validated integration examples
 │   ├── register-agent.json
 │   ├── log-decision.json
 │   ├── define-policy.json
 │   └── trace-self-modification.json
-├── src/                          ← Reference implementation (v0.2)
+├── src/                          ← TypeScript reference implementation (v0.2)
+│   ├── index.ts                  ← Public API exports
+│   ├── types/                    ← TypeScript interfaces & enums
+│   ├── core/                     ← classify, authorize, evaluatePolicy, hash
+│   ├── validators/               ← AJV-based schema validators
+│   ├── builders/                 ← Fluent API builders
+│   ├── __tests__/                ← 60 tests (vitest)
+│   └── scripts/                  ← CI validation script
 ├── assets/                       ← Logo, diagrams
-│   ├── adp-logo.svg
-│   └── social-preview.svg
-└── .github/
-    ├── FUNDING.yml
-    ├── PULL_REQUEST_TEMPLATE.md
-    ├── DISCUSSION_TEMPLATE/
-    │   ├── general.yml
-    │   └── show-and-tell.yml
-    ├── ISSUE_TEMPLATE/
-    │   ├── config.yml
-    │   ├── bug_report.md
-    │   ├── feature_request.md
-    │   └── spec_discussion.md
+└── .github/                      ← CI, issue templates, funding
     └── workflows/
-        └── validate-schemas.yml
+        └── validate-schemas.yml  ← tsc + vitest + schema validation
 ```
 
 ---
@@ -331,7 +357,7 @@ agent-decision-protocol/
 ## Roadmap
 
 - [x] **v0.1** — Core specification (7 technical documents)
-- [ ] **v0.2** — JSON Schema validation files + reference implementation
+- [x] **v0.2** — JSON Schema validation + TypeScript reference implementation (60 tests)
 - [ ] **v0.3** — MCP server reference implementation (TypeScript)
 - [ ] **v0.4** — Langfuse / OpenTelemetry connectors
 - [ ] **v1.0** — Stable specification + governance platform beta
@@ -397,7 +423,7 @@ GitHub provides a "Cite this repository" button in the sidebar (powered by [`CIT
   author  = {Bromberger, Florian},
   year    = {2026},
   url     = {https://github.com/OpenAgentGovernance/agent-decision-protocol},
-  note    = {Version 0.1.0}
+  note    = {Version 0.2.0}
 }
 ```
 

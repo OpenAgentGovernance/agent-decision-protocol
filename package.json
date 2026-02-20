@@ -1,0 +1,32 @@
+{
+  "name": "@adp/core",
+  "version": "0.2.0",
+  "description": "Agent Decision Protocol — reference implementation",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist", "docs/specs/schemas"],
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "tsc --noEmit",
+    "validate:examples": "tsx src/scripts/validate-examples.ts"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0"
+  },
+  "keywords": ["ai-governance", "autonomous-agents", "compliance", "mcp"],
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/OpenAgentGovernance/agent-decision-protocol"
+  }
+}
