@@ -5,6 +5,20 @@ All notable changes to the Agent Decision Protocol will be documented in this fi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-02-20
+
+### Added
+
+- **MCP Server** (v0.3): Model Context Protocol server wrapping the ADP TypeScript SDK
+  - **8 MCP Tools**: `adp_classify`, `adp_authorize`, `adp_evaluate_policy`, `adp_log_trace`, `adp_validate`, `adp_register_agent`, `adp_add_policy`, `adp_verify_chain`
+  - **5 MCP Resources**: `adp://registry`, `adp://policies`, `adp://traces`, `adp://matrix`, `adp://specs/{specName}`
+  - In-memory session store for agents, policies, and trace events with hash chain integrity
+  - STDIO transport for Claude Desktop and other MCP clients
+  - Zod input schemas with LLM-friendly parameter descriptions
+  - `bin` entry (`adp-mcp`) for direct invocation via `npx`
+- **30 new tests**: Unit tests for all tool handlers + integration test via InMemoryTransport
+- **New dependencies**: `@modelcontextprotocol/sdk`, `zod`
+
 ## [0.2.0] - 2026-02-19
 
 ### Added

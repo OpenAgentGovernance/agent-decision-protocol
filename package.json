@@ -1,21 +1,28 @@
 {
   "name": "@adp/core",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Agent Decision Protocol — reference implementation",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "bin": {
+    "adp-mcp": "./dist/mcp/index.js"
+  },
   "files": ["dist", "docs/specs/schemas"],
   "scripts": {
     "build": "tsc",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "tsc --noEmit",
-    "validate:examples": "tsx src/scripts/validate-examples.ts"
+    "validate:examples": "tsx src/scripts/validate-examples.ts",
+    "mcp:start": "node dist/mcp/index.js",
+    "mcp:dev": "tsx src/mcp/index.ts"
   },
   "dependencies": {
     "ajv": "^8.17.1",
-    "ajv-formats": "^3.0.1"
+    "ajv-formats": "^3.0.1",
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.24.0"
   },
   "devDependencies": {
     "typescript": "^5.7.0",
@@ -23,7 +30,7 @@
     "@types/node": "^22.0.0",
     "tsx": "^4.19.0"
   },
-  "keywords": ["ai-governance", "autonomous-agents", "compliance", "mcp"],
+  "keywords": ["ai-governance", "autonomous-agents", "compliance", "mcp", "mcp-server"],
   "license": "Apache-2.0",
   "repository": {
     "type": "git",

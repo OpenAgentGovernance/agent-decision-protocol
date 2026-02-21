@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-blue.svg" alt="License"></a>
-  <a href="#"><img src="https://img.shields.io/badge/version-0.2.0-orange.svg" alt="Version"></a>
+  <a href="#"><img src="https://img.shields.io/badge/version-0.3.0-orange.svg" alt="Version"></a>
   <a href="#"><img src="https://img.shields.io/badge/status-draft-yellow.svg" alt="Status"></a>
   <a href="#regulatory-compatibility"><img src="https://img.shields.io/badge/EU%20AI%20Act-compatible-green.svg" alt="EU AI Act"></a>
   <a href="#regulatory-compatibility"><img src="https://img.shields.io/badge/Loi%2025%20QC-compatible-green.svg" alt="Loi 25"></a>
@@ -243,6 +243,51 @@ if (!result.valid) console.error(result.errors);
 
 ---
 
+## MCP Server
+
+ADP includes an MCP (Model Context Protocol) server that lets Claude and other AI assistants use governance tools directly.
+
+### Setup with Claude Desktop
+
+Add to your `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "adp-governance": {
+      "command": "npx",
+      "args": ["tsx", "src/mcp/index.ts"],
+      "cwd": "/path/to/agent-decision-protocol"
+    }
+  }
+}
+```
+
+### Available Tools
+
+| Tool | Description |
+|------|-------------|
+| `adp_classify` | Classify a decision (D1-D4 type, R1-R4 risk, reversibility) |
+| `adp_authorize` | Check authorization via 5x4 matrix with risk overrides |
+| `adp_evaluate_policy` | Evaluate governance policies against an action context |
+| `adp_log_trace` | Log a decision with automatic hash chain integrity |
+| `adp_validate` | Validate JSON against ADP schemas |
+| `adp_register_agent` | Register an agent in the session registry |
+| `adp_add_policy` | Add a governance policy |
+| `adp_verify_chain` | Verify trace chain SHA-256 integrity |
+
+### Available Resources
+
+| Resource | URI | Content |
+|----------|-----|---------|
+| Agent Registry | `adp://registry` | All registered agents |
+| Policies | `adp://policies` | Active governance policies |
+| Traces | `adp://traces` | Recent decision trace events |
+| Matrix | `adp://matrix` | Authorization matrix configuration |
+| Specs | `adp://specs/{name}` | ADP specification documents |
+
+---
+
 ## Autonomy Levels
 
 | Level | Name | Description | Human Role |
@@ -312,7 +357,7 @@ ADP is designed to satisfy **multiple regulatory frameworks simultaneously**:
 ```
 agent-decision-protocol/
 ├── README.md                     ← You are here
-├── package.json                  ← @adp/core v0.2.0 (ESM)
+├── package.json                  ← @adp/core v0.3.0 (ESM)
 ├── tsconfig.json                 ← TypeScript strict config
 ├── vitest.config.ts              ← Test runner config
 ├── LICENSE                       ← Apache 2.0
@@ -338,13 +383,20 @@ agent-decision-protocol/
 │   ├── log-decision.json
 │   ├── define-policy.json
 │   └── trace-self-modification.json
-├── src/                          ← TypeScript reference implementation (v0.2)
+├── src/                          ← TypeScript reference implementation
 │   ├── index.ts                  ← Public API exports
 │   ├── types/                    ← TypeScript interfaces & enums
 │   ├── core/                     ← classify, authorize, evaluatePolicy, hash
 │   ├── validators/               ← AJV-based schema validators
 │   ├── builders/                 ← Fluent API builders
-│   ├── __tests__/                ← 60 tests (vitest)
+│   ├── mcp/                      ← MCP server (v0.3)
+│   │   ├── index.ts              ← Entry point (STDIO transport)
+│   │   ├── server.ts             ← Tool & resource registration
+│   │   ├── store.ts              ← In-memory session store
+│   │   ├── types.ts              ← Zod input schemas
+│   │   ├── tools/                ← 8 tool handlers
+│   │   └── resources/            ← 5 resource handlers
+│   ├── __tests__/                ← 90 tests (vitest)
 │   └── scripts/                  ← CI validation script
 ├── assets/                       ← Logo, diagrams
 └── .github/                      ← CI, issue templates, funding
@@ -358,7 +410,7 @@ agent-decision-protocol/
 
 - [x] **v0.1** — Core specification (7 technical documents)
 - [x] **v0.2** — JSON Schema validation + TypeScript reference implementation (60 tests)
-- [ ] **v0.3** — MCP server reference implementation (TypeScript)
+- [x] **v0.3** — MCP server reference implementation (8 tools, 5 resources, 90 tests)
 - [ ] **v0.4** — Langfuse / OpenTelemetry connectors
 - [ ] **v1.0** — Stable specification + governance platform beta
 
@@ -423,7 +475,7 @@ GitHub provides a "Cite this repository" button in the sidebar (powered by [`CIT
   author  = {Bromberger, Florian},
   year    = {2026},
   url     = {https://github.com/OpenAgentGovernance/agent-decision-protocol},
-  note    = {Version 0.2.0}
+  note    = {Version 0.3.0}
 }
 ```
 
