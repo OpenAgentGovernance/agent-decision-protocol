@@ -28,7 +28,8 @@ This security policy covers:
 
 | Version | Supported |
 |---------|-----------|
-| 0.1.x   | ✅ Current |
+| 0.3.x   | ✅ Current |
+| < 0.3   | ❌ Unsupported |
 
 ## Security Considerations in ADP
 

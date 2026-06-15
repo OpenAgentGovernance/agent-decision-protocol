@@ -34,7 +34,7 @@ The `src/` directory contains a complete TypeScript SDK:
 | `src/core/` | Core logic: `classify()`, `authorize()`, `evaluatePolicy()`, `generateTraceId()`, `hashTrace()`, `verifyChain()` |
 | `src/validators/` | AJV-based schema validators for all document types |
 | `src/builders/` | Fluent API builders: `TraceEventBuilder`, `PolicyBuilder`, `AgentRegistryBuilder` |
-| `src/__tests__/` | 60 tests covering all matrix cells, overrides, and edge cases |
+| `src/__tests__/` | 90 tests covering all matrix cells, overrides, edge cases, and the MCP server |
 
 ### Usage
 
@@ -45,6 +45,17 @@ import {
   validateTrace, validatePolicy,
 } from '@adp/core';
 ```
+
+## MCP Server (v0.3)
+
+An MCP (Model Context Protocol) server wraps the SDK so any MCP-compatible AI assistant can call ADP governance directly. Run it with `npx adp-mcp` (or `npm run mcp:dev`).
+
+| Surface | Items |
+|---------|-------|
+| Tools (8) | `adp_classify`, `adp_authorize`, `adp_evaluate_policy`, `adp_log_trace`, `adp_validate`, `adp_register_agent`, `adp_add_policy`, `adp_verify_chain` |
+| Resources (5) | `adp://registry`, `adp://policies`, `adp://traces`, `adp://matrix`, `adp://specs/{name}` |
+
+Inputs are validated with Zod; session state lives in an in-memory store with SHA-256 hash-chained traces. See the [main README](../README.md) for Claude Desktop setup.
 
 ## Examples
 
