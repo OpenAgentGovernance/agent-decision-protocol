@@ -472,7 +472,7 @@ GitHub provides a "Cite this repository" button in the sidebar (powered by [`CIT
 ```bibtex
 @misc{adp2026,
   title   = {Agent Decision Protocol: An Open Governance Framework for Autonomous AI Agents},
-  author  = {Bromberger, Florian},
+  author  = {Brobst, Florian},
   year    = {2026},
   url     = {https://github.com/OpenAgentGovernance/agent-decision-protocol},
   note    = {Version 0.3.0}
