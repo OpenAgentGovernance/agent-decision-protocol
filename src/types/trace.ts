@@ -29,7 +29,11 @@ export interface Regulatory {
   applicable_regulations?: string[]; explanation_available?: boolean;
 }
 
-export interface Integrity { hash?: string; previous_hash?: string; algorithm?: string; }
+export interface Integrity {
+  hash?: string; previous_hash?: string; algorithm?: string;
+  /** Canonicalization/hashing algorithm version: 1 (legacy, linkage-only) or 2 (recursive canonical JSON). Absent on pre-versioning events. */
+  hash_version?: number;
+}
 
 export interface SelfModification {
   component_modified?: string; modification_type?: string; before?: unknown; after?: unknown;

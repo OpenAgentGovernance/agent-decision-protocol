@@ -5,6 +5,19 @@ All notable changes to the Agent Decision Protocol will be documented in this fi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- **`hashTrace()` now implements spec 03 canonicalization v2**: recursive canonical JSON (keys sorted at every nesting level, undefined-valued keys omitted, undefined array elements as null) with `hash_version: 2` bound inside the hashed payload. Previously only top-level keys were sorted, so reordered nested keys produced different hashes for identical content.
+- **`verifyChain()` dispatches per `hash_version`**: v2 events get full content recomputation; v1 events (or events without `hash_version`) are verified by chain linkage only, per spec; unknown versions fail closed.
+- **`buildIntegrity()`** stamps `hash_version: 2` on new events.
+
+### Added
+
+- `canonicalJson()` and `HASH_VERSION` exported from the SDK for cross-implementation alignment.
+- `hash_version` field on the `Integrity` type and in `trace-format.schema.json` (enum `[1, 2]`), matching spec 03.
+
 ## [0.3.0] - 2026-02-20
 
 ### Added

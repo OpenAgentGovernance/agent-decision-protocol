@@ -90,7 +90,8 @@
       "properties": {
         "hash": { "type": "string" },
         "previous_hash": { "type": "string" },
-        "algorithm": { "type": "string" }
+        "algorithm": { "type": "string" },
+        "hash_version": { "type": "integer", "enum": [1, 2] }
       }
     },
     "self_modification": {
