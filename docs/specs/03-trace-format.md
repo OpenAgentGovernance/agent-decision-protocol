@@ -208,11 +208,16 @@ The format is designed to be:
       "properties": {
         "hash": {
           "type": "string",
-          "description": "SHA-256 hash of the event content"
+          "description": "SHA-256 hash of the canonicalized event content"
         },
         "previous_hash": {
           "type": "string",
           "description": "Hash of the previous event (chained integrity)"
+        },
+        "hash_version": {
+          "type": "integer",
+          "enum": [1, 2],
+          "description": "Version of the canonicalization and hashing algorithm (see Canonicalization and Hash Versioning)"
         }
       }
     }
@@ -286,7 +291,8 @@ The format is designed to be:
 ### Integrity
 
 - Events must be stored in **append-only** storage
-- Each event includes a SHA-256 hash of its content
+- Each event includes a SHA-256 hash of its **canonicalized** content (see Canonicalization and Hash Versioning below)
+- Each event records the `hash_version` of the algorithm that produced its hash
 - Events are **hash-chained** to the previous event for tamper detection
 - Deletion of individual events is prohibited (anonymization is permitted for GDPR compliance)
 
@@ -295,6 +301,53 @@ The format is designed to be:
 - Trace events are readable by: agent owner, compliance team, designated auditors
 - Trace events are immutable once created
 - Access to traces must itself be logged
+
+---
+
+## Canonicalization and Hash Versioning
+
+### Why canonicalization matters
+
+The `integrity.hash` of an event only proves its content if every implementation serializes that content to the exact same bytes before hashing. Without a fully specified canonical form, two implementations (or two versions of the same one) can compute different hashes for identical content, or worse, identical hashes for different content.
+
+### Canonical JSON (hash_version 2)
+
+The canonical serialization of an event payload is defined as follows:
+
+1. **Objects**: keys are sorted lexicographically by UTF-16 code units, at every nesting level (recursive). Keys whose value is `undefined` are omitted.
+2. **Arrays**: element order is preserved; elements are canonicalized recursively; `undefined` elements serialize as `null`.
+3. **Primitives**: serialized as by JavaScript's `JSON.stringify` (strings with standard JSON escaping, numbers in shortest round-trip form, `true`/`false`/`null`).
+4. **No insignificant whitespace**: the only separators are `,` and `:`.
+5. The resulting string is encoded as UTF-8 and hashed with SHA-256; the hash is the lowercase hexadecimal digest.
+
+This is deliberately compatible with the behaviour of `JSON.stringify` for values that survive JSON round-tripping, with the single addition of recursive key ordering (in the spirit of RFC 8785 JSON Canonicalization Scheme).
+
+### Hashed payload (hash_version 2)
+
+The hashed payload contains every content field of the trace event, plus two requirements:
+
+- `hash_version`: the integer version of the hashing algorithm is included **inside** the hashed payload, binding each hash to its algorithm so hashes of different versions can never be confused.
+- `timestamp`: the ISO 8601 timestamp included in the hash MUST be persisted verbatim by the storage layer (as an opaque string), so the hash can be recomputed byte for byte. A storage-generated creation time is not a substitute.
+
+### Version history
+
+| `hash_version` | Status | Canonicalization | Content verifiable |
+|---|---|---|---|
+| 1 | Legacy | Flawed (top-level key sort passed as `JSON.stringify` replacer) | No: chain linkage only |
+| 2 | Current | Recursive canonical JSON (this section) | Yes: full recomputation |
+
+**Version 1 (legacy).** Early implementations passed the sorted top-level key array as the replacer argument of `JSON.stringify`. A replacer array applies to every nesting level, so nested objects whose keys did not appear at the top level were serialized as `{}`: two events with different nested content (for example `decision.context` or `authorization`) could produce the same hash. In addition, the hashed timestamp was not persisted. Version 1 hashes are therefore NOT recomputable. Verification of v1 events is limited to hash-chain linkage (`previous_hash` continuity): a v1 chain proves the order of events, not their nested content. Existing v1 chains remain valid as ordering proofs and MUST NOT be invalidated or rewritten.
+
+**Version 2 (current).** Recursive canonical JSON as defined above, with `hash_version: 2` and the persisted `timestamp` inside the hashed payload. Every field of the hashed payload is recoverable from storage, so verifiers can recompute the hash and compare it to `integrity.hash`.
+
+### Verification rules
+
+For each event, the verifier selects the procedure according to the event's `hash_version`:
+
+1. **v1**: verify chain linkage only.
+2. **v2**: recompute the content hash from stored fields and compare it to `integrity.hash`. Any mismatch, and any v2 event whose hashed timestamp was not persisted, MUST be reported as an integrity failure (fail closed).
+
+Chain linkage (`previous_hash` equals the previous event's hash) is verified for all versions, including across version boundaries: a v2 event may chain onto a v1 event, which is the normal shape of a chain that predates the v2 migration.
 
 ---
 
