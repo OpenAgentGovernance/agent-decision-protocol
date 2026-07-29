@@ -162,7 +162,7 @@ An `authorize` task carries exactly one verdict artifact, `artifactId: "adp-verd
       "approvalRequestId": "0f8f6c3a-52d4-4be1-9a5d-7c9e2a4b6d10",
       "verdictComment": "Termination justified by the SLA history.",
       "verdictAt": "2026-07-28T18:22:11.000Z",
-      "traceId": "tr_20260728_181501_9f3a"
+      "traceId": "trc_9f3a1c2e4b5d6a7f8091a2b3c4d5e6f7"
     }
   }],
   "extensions": ["https://openagentgovernance.org/ext/adp/v1"]
@@ -204,7 +204,7 @@ A `log_trace` task carries one artifact with the append result:
   "name": "ADP trace event",
   "parts": [{
     "data": {
-      "traceId": "tr_20260728_182530_c41b",
+      "traceId": "trc_c41b2d3e4f5a6b7c8d9e0f1a2b3c4d5e",
       "eventHash": "9c2f1a6e0d4b7358e1af20c96b84d5723f0a1e6c8d94b27a5e3c10f6d8b4a291",
       "previousHash": "4a7d1ed414474e4033ac29ccb8653d9b52f0a1e6c8d94b27a5e3c10f6d8b4a29"
     }
