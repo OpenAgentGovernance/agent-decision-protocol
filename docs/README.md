@@ -11,6 +11,7 @@
 | 05 | [Policy Schema](specs/05-policy-schema.md) | Pre-built governance rule templates mapped to regulations |
 | 06 | [Regulatory Mapping](specs/06-regulatory-mapping.md) | Mappings to EU AI Act, Loi 25, NIST, ISO 42001, Singapore MGF, IEEE 7001 |
 | 07 | [Agent Registry](specs/07-agent-registry.md) | Structured inventory schema for AI agents in an organization |
+| 08 | [A2A Binding](specs/08-a2a-binding.md) | ADP as an A2A protocol extension: AgentCard declaration, task lifecycle, error mapping |
 
 ## JSON Schemas (v0.2)
 
@@ -23,6 +24,7 @@ Machine-readable validation schemas for all core specifications:
 | [policy-schema.schema.json](specs/schemas/policy-schema.schema.json) | Governance policies | [05](specs/05-policy-schema.md) |
 | [agent-registry.schema.json](specs/schemas/agent-registry.schema.json) | Agent registry entries | [07](specs/07-agent-registry.md) |
 | [authorization-matrix.schema.json](specs/schemas/authorization-matrix.schema.json) | Matrix configuration | [04](specs/04-authorization-matrix.md) |
+| [a2a-binding.schema.json](specs/schemas/a2a-binding.schema.json) | ADP metadata objects and AgentCard params | [08](specs/08-a2a-binding.md) |
 
 ## TypeScript Reference Implementation (v0.2)
 
