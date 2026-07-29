@@ -140,6 +140,7 @@ graph TD
 | **Policy Schema** | Pre-built governance rules mapped to regulations | [View →](docs/specs/05-policy-schema.md) |
 | **Regulatory Mapping** | How ADP maps to EU AI Act, Loi 25, NIST, ISO, Singapore MGF | [View →](docs/specs/06-regulatory-mapping.md) |
 | **Agent Registry** | Structured inventory of all AI agents in an organization | [View →](docs/specs/07-agent-registry.md) |
+| **A2A Binding** | ADP as an A2A v1.0 extension: AgentCard declaration, task lifecycle, verdict artifacts | [View →](docs/specs/08-a2a-binding.md) |
 
 ---
 
@@ -372,12 +373,14 @@ agent-decision-protocol/
 │       ├── 05-policy-schema.md
 │       ├── 06-regulatory-mapping.md
 │       ├── 07-agent-registry.md
+│       ├── 08-a2a-binding.md
 │       └── schemas/              ← JSON Schema validation (v0.2)
 │           ├── common.schema.json
 │           ├── trace-format.schema.json
 │           ├── policy-schema.schema.json
 │           ├── agent-registry.schema.json
-│           └── authorization-matrix.schema.json
+│           ├── authorization-matrix.schema.json
+│           └── a2a-binding.schema.json
 ├── examples/                     ← Schema-validated integration examples
 │   ├── register-agent.json
 │   ├── log-decision.json

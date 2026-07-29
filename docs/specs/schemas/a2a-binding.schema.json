@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openagentgovernance.org/ext/adp/v1",
+  "$anchor": "schema",
+  "title": "ADP A2A Binding",
+  "description": "Validates the ADP metadata object carried in A2A Message.metadata under the extension URI key, per ADP Spec 08. The params object of an AgentCard extension declaration is validated by #/$defs/agentCardParams.",
+  "type": "object",
+  "required": ["action", "agentId"],
+  "properties": {
+    "action": {
+      "type": "string",
+      "enum": ["authorize", "log_trace", "verify_chain"],
+      "description": "ADP operation requested from the control plane"
+    },
+    "agentId": {
+      "type": "string",
+      "description": "Registry identifier of the calling agent; must match the authenticated agent identity"
+    },
+    "taskId": {
+      "type": "string",
+      "description": "Optional task correlation identifier"
+    },
+    "contextId": {
+      "type": "string",
+      "description": "Optional context correlation identifier (control planes only host UUID values)"
+    },
+    "decision": {
+      "type": "object",
+      "description": "Decision under evaluation (authorize) or being logged (log_trace)"
+    },
+    "eventType": {
+      "type": "string",
+      "enum": ["decision", "interaction", "self_modification", "escalation", "approval", "policy_violation", "anomaly"],
+      "description": "Type of trace event, per ADP Spec 03"
+    },
+    "authorization": {
+      "type": "object",
+      "description": "Authorization block of a logged trace event, per ADP Spec 03"
+    },
+    "context": {
+      "type": "object",
+      "description": "Free-form business context attached to the request"
+    }
+  },
+  "oneOf": [
+    {
+      "description": "authorize: evaluate a classified decision against the authorization matrix",
+      "properties": {
+        "action": { "const": "authorize" },
+        "decision": { "$ref": "#/$defs/authorizeDecision" }
+      },
+      "required": ["decision"]
+    },
+    {
+      "description": "log_trace: append a decision event to the hash-chained audit trail",
+      "properties": {
+        "action": { "const": "log_trace" }
+      },
+      "required": ["eventType"]
+    },
+    {
+      "description": "verify_chain: verify the integrity of the agent's trace chain",
+      "properties": {
+        "action": { "const": "verify_chain" }
+      }
+    }
+  ],
+  "$defs": {
+    "autonomyLevel": {
+      "type": "string",
+      "enum": ["A1", "A2", "A3", "A4", "A5"],
+      "description": "Agent autonomy level (A1=Operator through A5=Autonomous)"
+    },
+    "decisionType": {
+      "type": "string",
+      "enum": ["D1", "D2", "D3", "D4"],
+      "description": "Decision type (D1=Operational, D2=Tactical, D3=Strategic, D4=Self-Modification)"
+    },
+    "riskLevel": {
+      "type": "string",
+      "enum": ["R1", "R2", "R3", "R4"],
+      "description": "Risk level (R1=Negligible through R4=Critical)"
+    },
+    "reversibility": {
+      "type": "string",
+      "enum": ["total", "partial", "irreversible"],
+      "description": "Degree of reversibility of a decision"
+    },
+    "authorizeDecision": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "$ref": "#/$defs/decisionType" },
+        "riskLevel": { "$ref": "#/$defs/riskLevel" },
+        "reversibility": { "$ref": "#/$defs/reversibility" },
+        "classificationCode": {
+          "type": "string",
+          "pattern": "^D[1-4]-R[1-4]-(total|partial|irreversible)$",
+          "description": "Combined classification code, e.g. D3-R3-partial"
+        },
+        "description": {
+          "type": "string",
+          "description": "Human-readable description of the decision"
+        },
+        "reasoning": {
+          "type": "string",
+          "description": "Agent's reasoning for this decision"
+        }
+      },
+      "description": "Decision submitted for authorization (camelCase per A2A ProtoJSON serialization)"
+    },
+    "agentCardParams": {
+      "type": "object",
+      "properties": {
+        "autonomyLevel": { "$ref": "#/$defs/autonomyLevel" },
+        "decisionTypes": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/decisionType" },
+          "description": "Decision types the agent is allowed to make"
+        },
+        "maxRiskLevel": { "$ref": "#/$defs/riskLevel" },
+        "registryId": {
+          "type": "string",
+          "description": "The agent's identifier in its organization's agent registry (ADP Spec 07)"
+        },
+        "controlPlaneUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "AgentCard URL of the control plane governing this agent"
+        }
+      },
+      "description": "params object of a governed agent's ADP extension declaration in its AgentCard"
+    }
+  }
+}
